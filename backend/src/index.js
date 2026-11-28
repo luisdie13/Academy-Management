@@ -42,7 +42,7 @@ const corsOptions = {
     if (!origin) return callback(null, true);
     if (allowedOrigins.includes(origin)) return callback(null, true);
     console.error(`[CORS] Blocked origin: "${origin}". Allowed: ${allowedOrigins.join(', ')}`);
-    callback(null, false);
+    callback(new Error(`CORS: origin "${origin}" not allowed`));
   },
   credentials: true,
   optionsSuccessStatus: 200,
